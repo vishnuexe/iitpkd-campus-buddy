@@ -1,6 +1,4 @@
-// Bundled IIT Palakkad shuttle timetable (effective 2026-07-29).
-// Same data the Android app ships with; update both together.
-window.SCHEDULE = {
+{
   "version": 1,
   "effectiveDate": "2026-07-29",
   "shuttle": {
@@ -321,4 +319,4 @@ window.SCHEDULE = {
       }
     ]
   }
-};
+}

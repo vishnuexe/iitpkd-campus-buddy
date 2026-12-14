@@ -1,0 +1,155 @@
+{
+  "format": 1,
+  "updated": "2026-12-14",
+  "meals": {
+    "breakfast": {
+      "label": "Breakfast",
+      "opens": "07:20",
+      "closes": "09:30"
+    },
+    "lunch": {
+      "label": "Lunch",
+      "opens": "12:00",
+      "closes": "14:15"
+    },
+    "tea": {
+      "label": "Tea / Snacks",
+      "opens": "16:30",
+      "closes": "18:00"
+    },
+    "dinner": {
+      "label": "Dinner",
+      "opens": "19:00",
+      "closes": "21:00"
+    }
+  },
+  "messes": {
+    "nila": {
+      "provider": "Manu Catering Service · Nila Campus",
+      "rate": "₹150 + 5% GST per day",
+      "note": "Items shown with “or” / “/” may be served alternatively or depending on availability.",
+      "rotation": {
+        "type": "weekOfMonth",
+        "weekStart": "sunday",
+        "weeks": {
+          "1": "week13",
+          "2": "week24",
+          "3": "week13",
+          "4": "week24",
+          "5": "week13",
+          "6": "week24"
+        }
+      },
+      "menus": {
+        "week13": {
+          "label": "Week 1 & 3 menu",
+          "days": {
+            "monday": {
+              "breakfast": "Poori Masala or Puttu Kadala Curry, Boiled Egg or Seasonal Fruit",
+              "lunch": "Tomato Rice, Curd Rice, Chana Masala, Lime Juice (common)",
+              "tea": "Tea / Coffee / Milk",
+              "dinner": "Kadai Chicken (80 g), Kerala Parotta (max 3), Kadai Paneer & Ghee Rice (Veg), Seasonal Fruit Juice (common)"
+            },
+            "tuesday": {
+              "breakfast": "Aloo Paratha / Mix Veg Paratha, Curd, Tomato Sauce, Nool Puttu, Cherupayar Curry, Boiled Egg or Cut Fruits, Peanut Butter (1 spoon)",
+              "lunch": "Chicken Curry (80 g) or Fish Fry, Green Beans Upperi, Kadai Paneer, Flavoured Juice (Veg)",
+              "tea": "Tea / Coffee / Milk",
+              "dinner": "Jeera Rice, Aloo Palak or Soya Dry, Sooji Halwa (common)"
+            },
+            "wednesday": {
+              "breakfast": "Upma or Appam, Veg Kuruma, Boiled Egg or Seasonal Fruit",
+              "lunch": "Fish Curry, Aloo Bhindi Subji, Cut Fruits (common), Curd",
+              "tea": "Tea / Coffee / Milk",
+              "dinner": "Egg Masala, Kadai Paneer (Veg), Ghee Rice, Gulab Jamun (common)"
+            },
+            "thursday": {
+              "breakfast": "Poha or Thattu Dosa, Chatni, Sambar, Omelet or Cut Fruits",
+              "lunch": "Chilli Chicken Semi Dry (80 g) or Fish Fry, Paneer Chilli Semi Dry (Veg), Cabbage Thoran, Flavoured Juice (Veg)",
+              "tea": "Tea / Coffee / Milk",
+              "dinner": "Mix Veg Subji with Mushroom or Padval Chana Dry, Sweet (common)"
+            },
+            "friday": {
+              "breakfast": "Ghee Roast, Puttu, Kadala Curry, Boiled Egg or Seasonal Fruit",
+              "lunch": "Chicken Chukka or Chicken Curry (80 g) or Omelet, Fish Curry, Paneer Tikka Masala, Flavoured Juice (Veg)",
+              "tea": "Tea / Coffee / Milk",
+              "dinner": "Soya Chunk Masala, Jeera Rice, Dhal Palak, Sweet (common)"
+            },
+            "saturday": {
+              "breakfast": "Idli, Vada, Sambar, Chatni, Nool Puttu, Green Peas Curry, Omelet or Cut Fruits, Peanut Butter (1 spoon)",
+              "lunch": "Potato Brinjal Subji, Koottu Curry, Cabbage Thoran, Dal Fry, Ice Cream (common)",
+              "tea": "Tea / Coffee / Milk",
+              "dinner": "Egg Noodles (80 g), Veg Manchurian (gravy) or Aloo Mutter Subji, Dal, Payasam"
+            },
+            "sunday": {
+              "breakfast": "Veg Upma, Coconut Chutney, Boiled Egg or Seasonal Fruit",
+              "lunch": "Chicken Dum Biriyani (100 g), Paneer Masala (Veg), Raita, Cut Fruits (Veg)",
+              "tea": "Tea / Coffee / Milk",
+              "dinner": "Aloo Mutter or Aloo Brinjal Curry, Pulka Chapathi, Sweet (common)"
+            }
+          },
+          "common": {
+            "breakfast": "Tea, Coffee & Milk, Cornflakes, Bread (brown & white), Butter or Jam, Sprouts",
+            "lunch": "Pulka Chapathi, Rasam or Moru Curry, White Rice, Kerala Rice, Sambar, Buttermilk or Curd, Pickle, Papad or Fryums",
+            "tea": "",
+            "dinner": "Pulka Chapathi, White Rice, Kerala Rice, Sambar, Dhal, Salad"
+          }
+        },
+        "week24": {
+          "label": "Week 2 & 4 menu",
+          "days": {
+            "monday": {
+              "breakfast": "Poori Masala or Puttu Kadala",
+              "lunch": "Mini Meals (Bisibelebath, Tomato Rice, Curd Rice, Chana Masala, Thoran, Sweet)",
+              "tea": "Tea / Coffee / Milk",
+              "dinner": "Kadai Chicken, Ghee Rice / Kadai Paneer, Fruits (Veg)"
+            },
+            "tuesday": {
+              "breakfast": "Aloo Paratha / Mix Veg Paratha, Curd, Tomato Sauce or Nool Puttu, Cherupayar Curry",
+              "lunch": "Chicken Dry Fry or Chicken Curry or Omelet / Kovakka Upperi, Alu Soyabean Dry, Sweet (Veg), Fish Curry",
+              "tea": "Tea / Coffee / Milk",
+              "dinner": "Jeera Rice, Chilli Gobi, Veg Soup"
+            },
+            "wednesday": {
+              "breakfast": "Masala Dosa, Chatni, Sambar or Poha or Vellappam, Kuruma",
+              "lunch": "Chicken Dry Fry, Fish Fry, Chicken Curry, Paneer Masala, Thoran",
+              "tea": "Tea / Coffee / Milk",
+              "dinner": "Egg Masala / Gobi Masala, Sweet (Veg)"
+            },
+            "thursday": {
+              "breakfast": "Poori Masala or Vellappam, Veg Stew",
+              "lunch": "Mini Sadya with Payasam",
+              "tea": "Tea / Coffee / Milk",
+              "dinner": "Chicken Curry, Mutter Paneer or Palak Paneer, Sliced Fruits (Veg), Ghee Rice, Kerala Parotta (Max 3)"
+            },
+            "friday": {
+              "breakfast": "Ghee Roast, Chatni, Sambar or Puttu Kadala Curry",
+              "lunch": "Chicken Dry Fry or Chicken Curry or Omelet / Fish Curry, Thoran, Kadai Paneer, Sweet (Veg)",
+              "tea": "Tea / Coffee / Milk",
+              "dinner": "Raw Rice, Boiled Rice, Mixed Veg Sabji"
+            },
+            "saturday": {
+              "breakfast": "Idli, Vada, Chatni, Sambar or Nool Puttu, Green Peas Curry",
+              "lunch": "Raw Rice, Boiled Rice, Upperi, Potato, Brinjal Subji, Kootucurry, Ice Cream",
+              "tea": "Tea / Coffee / Milk",
+              "dinner": "Veg Fried Rice, Veg Manchurian or Aloo Mutter Sabji, Sweet or Sliced Fruit"
+            },
+            "sunday": {
+              "breakfast": "Veg Uppuma, Chatni or Vellappam, Veg Stew",
+              "lunch": "Chicken Biriyani (100 g Chicken) or Veg Biriyani, Paneer Butter Masala, Gulab Jam, Raitha",
+              "tea": "Tea / Coffee / Milk",
+              "dinner": "White Rice, Boiled Rice, Soya Fry, Dal Tadka, Sweet"
+            }
+          },
+          "common": {
+            "breakfast": "Tea, Coffee, Milk, Cornflakes, Fruit or Egg (single), Jam & Butter, Bread (white & brown), Sprouts",
+            "lunch": "White Rice, Boiled Rice, Sambar, Buttermilk (Moru Curry or Rasam), Pickle, Chapathi, Dhal, (Pappadam or Fryums)",
+            "tea": "Watermelon Juice or Lemon Juice",
+            "dinner": "White Rice, Boiled Rice, Sambar, Dhal, Chapathi, Veg Salad, Lime Juice (winter semester)"
+          }
+        }
+      },
+      "specialDays": {}
+    },
+    "kedaram": null
+  }
+}

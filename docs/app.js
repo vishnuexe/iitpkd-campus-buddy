@@ -3,7 +3,7 @@
    (AcademicCalendar.kt) to the browser and renders the next-bus cards,
    per-direction timelines, upcoming holidays, full timetable and the academic
    calendar and the mess menu. Fully offline: all data comes from
-   window.SCHEDULE (schedule.js), window.CALENDAR (calendar.js) and window.MESS (mess.js). */
+   window.SCHEDULE (data/bus.json), window.CALENDAR (calendar.js) and window.MESS (data/mess.json). */
 (function () {
   "use strict";
 
@@ -484,20 +484,50 @@
   }
 
   // ---- mess menu -------------------------------------------------------------
+  // window.MESS is data/mess.json, the same file the Android app downloads:
+  // meal names and hours, and per mess its menus and which one a date uses.
   var MESS_DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
   var MESS_ORDER = [1, 2, 3, 4, 5, 6, 0]; // Mon..Sun
-  var MEALS = [["breakfast", "Breakfast"], ["lunch", "Lunch"], ["tea", "Tea"], ["dinner", "Dinner"]];
+  var MEALS = ["breakfast", "lunch", "tea", "dinner"];
+  var DAY_MS = 864e5;
+  function messDate(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  // Mirrors MessData.kt's Rotation: which of a mess's menus [date] uses.
+  function menuKey(info, date) {
+    var r = info.rotation || {}, keys = Object.keys(info.menus);
+    if (r.type === "weekOfMonth") {
+      var startIdx = MESS_DAYS.indexOf(r.weekStart || "sunday");
+      var first = new Date(date.getFullYear(), date.getMonth(), 1);
+      var week = Math.floor((date.getDate() - 1 + (first.getDay() - startIdx + 7) % 7) / 7) + 1;
+      return r.weeks[String(week)] || keys[0];
+    }
+    if (r.type === "alternateWeeks") {
+      var p = r.start.split("-"), s = new Date(+p[0], +p[1] - 1, +p[2]);
+      var anchor = new Date(s.getFullYear(), s.getMonth(), s.getDate() - s.getDay());
+      var n = Math.floor(Math.round((date - anchor) / DAY_MS) / 7);
+      return r.cycle[((n % r.cycle.length) + r.cycle.length) % r.cycle.length];
+    }
+    return r.menu || keys[0];
+  }
+  function mealHours(m) {
+    function parts(t) { var p = t.split(":"); return [+p[0], +p[1]]; }
+    function clock(h, mi) { return ((h + 11) % 12 + 1) + ":" + (mi < 10 ? "0" : "") + mi; }
+    var o = parts(m.opens), c = parts(m.closes), ap = function (h) { return h < 12 ? " AM" : " PM"; };
+    var same = (o[0] < 12) === (c[0] < 12);
+    return clock(o[0], o[1]) + (same ? "" : ap(o[0])) + " – " + clock(c[0], c[1]) + ap(c[0]);
+  }
   function renderMess(now) {
     var M = window.MESS, today = now.getDay();
     var shown = state.messDay == null ? today : state.messDay;
     document.querySelectorAll("[data-mess-opt]").forEach(function (b) {
       b.classList.toggle("sel", b.getAttribute("data-mess-opt") === state.mess);
     });
-    document.getElementById("mess-nila").hidden = state.mess !== "nila";
-    document.getElementById("mess-kedaram").hidden = state.mess !== "kedaram";
+    var info = M.messes[state.mess];
+    document.getElementById("mess-nila").hidden = !info;
+    document.getElementById("mess-kedaram").hidden = !!info;
+    if (!info) return;
 
     document.getElementById("mess-provider").innerHTML =
-      '<div class="ttl">' + esc(M.provider) + '</div><div class="note">Mess rate · ' + esc(M.rate) + '</div>';
+      '<div class="ttl">' + esc(info.provider) + '</div><div class="note">Mess rate · ' + esc(info.rate) + '</div>';
 
     var days = document.getElementById("mess-days");
     days.innerHTML = "";
@@ -511,23 +541,36 @@
       pill(WEEKDAYS[d], state.messDay === d, state.messDay == null && d === today, d);
     });
 
+    // A weekday pill shows the next such day from today, which decides the week's menu.
+    var date = messDate(now);
+    date.setDate(date.getDate() + (shown - today + 7) % 7);
+    var key = date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+    var set = info.menus[menuKey(info, date)] || info.menus[Object.keys(info.menus)[0]];
+    var special = (info.specialDays || {})[key];
+    var menu = Object.assign({}, set.days[MESS_DAYS[shown]] || {}, special || {});
+
     var host = document.getElementById("mess-menu");
     host.innerHTML = "";
-    var menu = M.days[MESS_DAYS[shown]] || {};
+    host.appendChild(el("div", "mess-note mess-week",
+      esc(date.toLocaleDateString("en-IN", { weekday: "long", day: "numeric" }) + " · " + ((special && special.label) || set.label))));
     MEALS.forEach(function (meal) {
-      var card = el("div", "meal");
-      card.appendChild(el("div", "lab", meal[1].toUpperCase()));
-      card.appendChild(el("div", "txt", esc(menu[meal[0]] || "—")));
+      var m = M.meals[meal], card = el("div", "meal");
+      card.appendChild(el("div", "lab", esc(m.label.toUpperCase()) + '<span class="hrs">' + esc(mealHours(m)) + "</span>"));
+      card.appendChild(el("div", "txt", esc(menu[meal] || "—")));
       host.appendChild(card);
     });
-    var common = el("div", "meal common");
-    common.appendChild(el("div", "ttl", "Every day also includes"));
-    MEALS.forEach(function (meal) {
-      common.appendChild(el("div", "lab", meal[1]));
-      common.appendChild(el("div", "txt", esc(M.common[meal[0]] || "")));
-    });
-    host.appendChild(common);
-    host.appendChild(el("div", "mess-note", esc(M.note)));
+    var common = set.common || {};
+    if (MEALS.some(function (meal) { return common[meal]; })) {
+      var box = el("div", "meal common");
+      box.appendChild(el("div", "ttl", "Every day also includes"));
+      MEALS.forEach(function (meal) {
+        if (!common[meal]) return;
+        box.appendChild(el("div", "lab", esc(M.meals[meal].label)));
+        box.appendChild(el("div", "txt", esc(common[meal])));
+      });
+      host.appendChild(box);
+    }
+    if (info.note) host.appendChild(el("div", "mess-note", esc(info.note)));
   }
 
   // ---- campus map -------------------------------------------------------------
@@ -726,7 +769,29 @@
     document.getElementById("eff").textContent = window.SCHEDULE.effectiveDate || "";
   }
 
+  // Bus timetable and mess menu are data/bus.json and data/mess.json — the same
+  // files the Android app downloads — so editing them updates both.
+  function loadData() {
+    function get(url) {
+      return fetch(url, { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error(url + " " + r.status);
+        return r.json();
+      });
+    }
+    return Promise.all([get("data/bus.json"), get("data/mess.json")]).then(function (d) {
+      window.SCHEDULE = d[0];
+      window.MESS = d[1];
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    loadData().then(start, function () {
+      document.body.insertAdjacentHTML("afterbegin",
+        '<p style="padding:16px">Couldn\'t load the timetable. Check your connection and reload.</p>');
+    });
+  });
+
+  function start() {
     initControls();
     initInstall();
     render();
@@ -741,5 +806,5 @@
       });
       navigator.serviceWorker.register("sw.js").catch(function () {});
     }
-  });
+  }
 })();
